@@ -1,0 +1,993 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+
+:root {
+  --font-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Core palette */
+  --bg-deep: #070b14;
+  --bg-base: #0b1120;
+  --surface-glass: rgba(15, 23, 42, 0.68);
+  --surface-glass-strong: rgba(17, 25, 46, 0.82);
+  --surface-card: rgba(20, 30, 54, 0.72);
+  --surface-input: rgba(9, 14, 28, 0.72);
+  --surface-chip: rgba(148, 163, 184, 0.075);
+
+  /* Borders */
+  --border-subtle: rgba(148, 163, 184, 0.15);
+  --border-bright: rgba(165, 180, 252, 0.28);
+  --border-focus: #818cf8;
+
+  /* Text */
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+
+  /* Accents */
+  --accent-indigo: #6366f1;
+  --accent-violet: #8b5cf6;
+  --accent-cyan: #22d3ee;
+  --accent-emerald: #34d399;
+  --accent-amber: #fbbf24;
+  --accent-rose: #fb7185;
+  --danger-bg: rgba(244, 63, 94, 0.12);
+  --danger-border: rgba(251, 113, 133, 0.3);
+  --danger-text: #fda4af;
+
+  /* Shadows & radii */
+  --radius-xl: 26px;
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 11px;
+  --shadow-glass:
+    0 24px 60px -12px rgba(2, 6, 23, 0.65),
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+  --shadow-glow-primary:
+    0 12px 28px -6px rgba(99, 102, 241, 0.5),
+    0 4px 12px -2px rgba(34, 211, 238, 0.22);
+
+  /* Transitions */
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text-primary);
+  background-color: var(--bg-deep);
+  color-scheme: dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--text-primary);
+  background:
+    radial-gradient(circle at 12% 14%, rgba(99, 102, 241, 0.24), transparent 34%),
+    radial-gradient(circle at 86% 10%, rgba(34, 211, 238, 0.16), transparent 32%),
+    radial-gradient(circle at 82% 88%, rgba(139, 92, 246, 0.2), transparent 38%),
+    radial-gradient(circle at 18% 85%, rgba(16, 185, 129, 0.1), transparent 32%),
+    linear-gradient(155deg, #070b14 0%, #0b1224 48%, #0a0f1d 100%);
+  background-attachment: fixed;
+}
+
+/* Subtle dot-grid texture & animated ambient aurora */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 35%, transparent 100%);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  top: -18vh;
+  right: -12vw;
+  width: 58vw;
+  height: 58vw;
+  max-width: 720px;
+  max-height: 720px;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(99, 102, 241, 0.2) 0%,
+    rgba(34, 211, 238, 0.08) 42%,
+    transparent 72%
+  );
+  filter: blur(50px);
+  animation: aurora-drift 16s ease-in-out infinite alternate;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.35);
+  border: 2px solid var(--bg-deep);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(129, 140, 248, 0.6);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button,
+a,
+input {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Shared Glass Surfaces
+   ========================================================================== */
+
+.form-box,
+.student-form,
+.student-list {
+  position: relative;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  background: var(--surface-glass);
+  box-shadow: var(--shadow-glass);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+}
+
+/* Luminous gradient top edge */
+.form-box::before,
+.student-form::after,
+.student-list::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  background: linear-gradient(
+    90deg,
+    #6366f1 0%,
+    #a855f7 38%,
+    #22d3ee 72%,
+    #34d399 100%
+  );
+  background-size: 200% 100%;
+  animation: gradient-flow 7s ease infinite;
+}
+
+/* ==========================================================================
+   Shared Inputs & Inline SVG Icons (no JSX changes required)
+   ========================================================================== */
+
+.form-box input,
+.student-form input {
+  width: 100%;
+  min-height: 52px;
+  margin: 0;
+  padding: 13px 16px 13px 44px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background-color: var(--surface-input);
+  background-repeat: no-repeat;
+  background-position: 14px center;
+  background-size: 18px 18px;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition:
+    border-color 200ms var(--ease-spring),
+    background-color 200ms var(--ease-spring),
+    box-shadow 200ms var(--ease-spring),
+    transform 200ms var(--ease-spring);
+}
+
+.form-box input::placeholder,
+.student-form input::placeholder {
+  color: var(--text-dim);
+  font-weight: 400;
+}
+
+.form-box input:hover,
+.student-form input:hover {
+  border-color: rgba(148, 163, 184, 0.3);
+  background-color: rgba(15, 23, 42, 0.85);
+}
+
+.form-box input:focus,
+.student-form input:focus {
+  border-color: var(--border-focus);
+  outline: none;
+  background-color: rgba(15, 23, 42, 0.95);
+  box-shadow:
+    0 0 0 4px rgba(99, 102, 241, 0.18),
+    0 8px 20px -8px rgba(34, 211, 238, 0.25);
+  transform: translateY(-1px);
+}
+
+/* Keep browser autofill matching the dark glass inputs */
+.form-box input:-webkit-autofill,
+.student-form input:-webkit-autofill,
+.form-box input:-webkit-autofill:hover,
+.student-form input:-webkit-autofill:hover,
+.form-box input:-webkit-autofill:focus,
+.student-form input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--text-primary);
+  -webkit-box-shadow: 0 0 0 1000px #0d1527 inset;
+  box-shadow: 0 0 0 1000px #0d1527 inset;
+  caret-color: var(--text-primary);
+  border-color: rgba(129, 140, 248, 0.45);
+}
+
+/* Input icons via SVG data URIs */
+input[name="name"] {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E");
+}
+
+input[name="email"] {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='20' height='16' x='2' y='4' rx='2'/%3E%3Cpath d='m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7'/%3E%3C/svg%3E");
+}
+
+input[name="password"] {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='11' x='3' y='11' rx='2' ry='2'/%3E%3Cpath d='M7 11V7a5 5 0 0 1 10 0v4'/%3E%3C/svg%3E");
+}
+
+input[name="age"] {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='18' x='3' y='4' rx='2'/%3E%3Cline x1='16' x2='16' y1='2' y2='6'/%3E%3Cline x1='8' x2='8' y1='2' y2='6'/%3E%3Cline x1='3' x2='21' y1='10' y2='10'/%3E%3C/svg%3E");
+}
+
+input[name="course"] {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 10v6M2 10l10-5 10 5-10 5z'/%3E%3Cpath d='M6 12v5c3 3 9 3 12 0v-5'/%3E%3C/svg%3E");
+}
+
+input[name="phone"] {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.34 1.77.65 2.6a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.83.31 1.7.53 2.6.65A2 2 0 0 1 22 16.92z'/%3E%3C/svg%3E");
+}
+
+input[name="city"] {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E");
+}
+
+/* ==========================================================================
+   Shared Buttons
+   ========================================================================== */
+
+.form-box button,
+.student-form button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 13px 26px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-md);
+  background: linear-gradient(120deg, #6366f1 0%, #7c3aed 48%, #06b6d4 100%);
+  background-size: 180% 100%;
+  box-shadow: var(--shadow-glow-primary);
+  color: #ffffff;
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition:
+    transform 220ms var(--ease-spring),
+    box-shadow 220ms var(--ease-spring),
+    background-position 400ms ease,
+    filter 200ms ease;
+}
+
+.form-box button::after,
+.student-form button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.24) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 650ms var(--ease-spring);
+}
+
+.form-box button:hover,
+.student-form button:hover {
+  transform: translateY(-2px);
+  background-position: 100% 0;
+  box-shadow:
+    0 18px 34px -8px rgba(99, 102, 241, 0.62),
+    0 6px 16px -4px rgba(34, 211, 238, 0.35);
+  filter: brightness(1.06);
+}
+
+.form-box button:hover::after,
+.student-form button:hover::after {
+  transform: translateX(120%);
+}
+
+.form-box button:active,
+.student-form button:active {
+  transform: translateY(0) scale(0.99);
+}
+
+/* ==========================================================================
+   Auth Pages (Login & Register)
+   ========================================================================== */
+
+.auth-container {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 40px 20px;
+}
+
+.form-box {
+  width: min(100%, 440px);
+  padding: 44px 40px 38px;
+  overflow: hidden;
+  animation: card-enter 600ms var(--ease-spring) both;
+}
+
+.form-box h2 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 28px;
+  color: var(--text-primary);
+  font-size: clamp(1.75rem, 3vw, 2.15rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+  text-align: center;
+}
+
+/* Glowing graduation-cap icon badge above Login / Register */
+.form-box h2::before {
+  content: "";
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 10v6M2 10l10-5 10 5-10 5z'/%3E%3Cpath d='M6 12v5c3 3 9 3 12 0v-5'/%3E%3C/svg%3E")
+      center / 28px 28px no-repeat,
+    linear-gradient(135deg, #6366f1 0%, #8b5cf6 52%, #06b6d4 100%);
+  box-shadow:
+    0 12px 30px -6px rgba(99, 102, 241, 0.55),
+    0 0 0 6px rgba(99, 102, 241, 0.12);
+}
+
+.form-box h2::after {
+  content: "Student Management System";
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-cyan);
+  margin-top: -6px;
+}
+
+.form-box input {
+  margin-bottom: 14px;
+}
+
+.form-box button {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.form-box p {
+  margin: 26px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  text-align: center;
+}
+
+.form-box a {
+  color: #a5b4fc;
+  font-weight: 700;
+  text-decoration: none;
+  margin-left: 4px;
+  transition: color 180ms ease;
+}
+
+.form-box a:hover {
+  color: var(--accent-cyan);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ==========================================================================
+   Dashboard Layout & Top Bar
+   ========================================================================== */
+
+.dashboard-container {
+  width: min(100% - 40px, 1140px);
+  margin: 0 auto;
+  padding: 40px 0 76px;
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+  padding: 24px 28px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  background: var(--surface-glass-strong);
+  box-shadow: var(--shadow-glass);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  animation: card-enter 520ms var(--ease-spring) both;
+}
+
+.top-bar h1 {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  font-size: clamp(1.55rem, 3.2vw, 2.35rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+  background: linear-gradient(100deg, #ffffff 15%, #c7d2fe 58%, #67e8f9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.top-bar h1::before {
+  content: "●  ACADEMIC PORTAL";
+  width: fit-content;
+  padding: 4px 12px;
+  border: 1px solid rgba(52, 211, 153, 0.3);
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--accent-emerald);
+  -webkit-text-fill-color: var(--accent-emerald);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+}
+
+/* Logout button — refined glass ghost with rose hover */
+.top-bar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  min-width: 122px;
+  min-height: 46px;
+  padding: 10px 20px 10px 42px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23e2e8f0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4'/%3E%3Cpolyline points='16 17 21 12 16 7'/%3E%3Cline x1='21' x2='9' y1='12' y2='12'/%3E%3C/svg%3E")
+      16px center / 17px 17px no-repeat,
+    rgba(30, 41, 59, 0.72);
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color 200ms ease,
+    background-color 200ms ease,
+    color 200ms ease,
+    transform 200ms var(--ease-spring),
+    box-shadow 200ms ease;
+}
+
+.top-bar button:hover {
+  transform: translateY(-2px);
+  border-color: var(--danger-border);
+  background-color: var(--danger-bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23fda4af' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4'/%3E%3Cpolyline points='16 17 21 12 16 7'/%3E%3Cline x1='21' x2='9' y1='12' y2='12'/%3E%3C/svg%3E");
+  color: var(--danger-text);
+  box-shadow: 0 10px 24px -10px rgba(244, 63, 94, 0.45);
+}
+
+.top-bar button:active {
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Add Student Form (12-column balanced grid in exact DOM order)
+   ========================================================================== */
+
+.student-form {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 14px 16px;
+  margin-bottom: 28px;
+  padding: 28px;
+  overflow: hidden;
+  animation: card-enter 560ms 70ms var(--ease-spring) both;
+}
+
+.student-form::before {
+  content: "Add New Student";
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+  padding-left: 34px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2322d3ee' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cline x1='19' x2='19' y1='8' y2='14'/%3E%3Cline x1='22' x2='16' y1='11' y2='11'/%3E%3C/svg%3E")
+    left center / 21px 21px no-repeat;
+  color: var(--text-primary);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Balanced 3-row layout matching DOM order:
+   Row 1: name (8) + age (4)
+   Row 2: email (6) + password (6)
+   Row 3: course (4) + phone (4) + city (4)
+*/
+.student-form input[name="name"] {
+  grid-column: span 8;
+}
+
+.student-form input[name="age"] {
+  grid-column: span 4;
+}
+
+.student-form input[name="email"],
+.student-form input[name="password"] {
+  grid-column: span 6;
+}
+
+.student-form input[name="course"],
+.student-form input[name="phone"],
+.student-form input[name="city"] {
+  grid-column: span 4;
+}
+
+.student-form button {
+  grid-column: 1 / -1;
+  justify-self: end;
+  width: auto;
+  min-width: 196px;
+  margin-top: 6px;
+  padding-left: 44px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='12' x2='12' y1='5' y2='19'/%3E%3Cline x1='5' x2='19' y1='12' y2='12'/%3E%3C/svg%3E")
+      18px center / 17px 17px no-repeat,
+    linear-gradient(120deg, #6366f1 0%, #7c3aed 48%, #06b6d4 100%);
+  background-size: 17px 17px, 180% 100%;
+}
+
+.student-form button:hover {
+  background-position: 18px center, 100% 0;
+}
+
+/* ==========================================================================
+   Student Directory & Cards
+   ========================================================================== */
+
+.student-list {
+  padding: 28px;
+  overflow: hidden;
+  animation: card-enter 560ms 140ms var(--ease-spring) both;
+}
+
+.student-list h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 20px;
+  padding-bottom: 16px;
+  padding-left: 34px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23a5b4fc' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpath d='M22 21v-2a4 4 0 0 0-3-3.87'/%3E%3Cpath d='M16 3.13a4 4 0 0 1 0 7.75'/%3E%3C/svg%3E")
+    left 2px / 22px 22px no-repeat;
+  color: var(--text-primary);
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  text-align: left;
+}
+
+/* Empty state */
+.student-list > p {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0 0;
+  padding: 52px 24px;
+  border: 1px dashed rgba(148, 163, 184, 0.28);
+  border-radius: var(--radius-lg);
+  background: rgba(9, 14, 28, 0.48);
+  color: var(--text-muted);
+  font-size: 0.98rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+.student-list > p::before {
+  content: "";
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  border: 1px solid var(--border-subtle);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 10v6M2 10l10-5 10 5-10 5z'/%3E%3Cpath d='M6 12v5c3 3 9 3 12 0v-5'/%3E%3C/svg%3E")
+      center / 24px 24px no-repeat,
+    rgba(30, 41, 59, 0.6);
+}
+
+/* Individual student card */
+.student-card {
+  --card-accent-a: #6366f1;
+  --card-accent-b: #22d3ee;
+
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 14px;
+  padding: 22px 24px 22px 28px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(
+    135deg,
+    rgba(24, 34, 62, 0.82) 0%,
+    rgba(13, 20, 38, 0.86) 100%
+  );
+  transition:
+    transform 240ms var(--ease-spring),
+    border-color 240ms ease,
+    box-shadow 240ms ease;
+  animation: card-enter 440ms var(--ease-spring) both;
+}
+
+/* Subtle alternating accent palettes for visual rhythm */
+.student-card:nth-of-type(4n + 2) {
+  --card-accent-a: #8b5cf6;
+  --card-accent-b: #ec4899;
+}
+
+.student-card:nth-of-type(4n + 3) {
+  --card-accent-a: #06b6d4;
+  --card-accent-b: #34d399;
+}
+
+.student-card:nth-of-type(4n + 4) {
+  --card-accent-a: #f59e0b;
+  --card-accent-b: #fb7185;
+}
+
+/* Glowing vertical accent strip */
+.student-card::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 0;
+  width: 4px;
+  border-radius: 0 6px 6px 0;
+  background: linear-gradient(180deg, var(--card-accent-a), var(--card-accent-b));
+  box-shadow: 0 0 14px var(--card-accent-a);
+}
+
+.student-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-bright);
+  box-shadow:
+    0 20px 38px -16px rgba(2, 6, 23, 0.8),
+    0 0 0 1px rgba(129, 140, 248, 0.14);
+}
+
+/* Student info grid inside card */
+.student-card > div {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px 12px;
+}
+
+.student-card h3 {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 6px;
+  color: var(--text-primary);
+  font-size: 1.12rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.student-card h3::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E")
+      center / 17px 17px no-repeat,
+    linear-gradient(135deg, var(--card-accent-a), var(--card-accent-b));
+  box-shadow: 0 6px 14px -4px rgba(0, 0, 0, 0.45);
+}
+
+.student-card p {
+  margin: 0;
+  padding: 9px 13px;
+  border: 1px solid rgba(148, 163, 184, 0.11);
+  border-radius: var(--radius-sm);
+  background: var(--surface-chip);
+  color: var(--text-secondary);
+  font-size: 0.87rem;
+  font-weight: 500;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.student-card:hover p {
+  border-color: rgba(148, 163, 184, 0.18);
+  background: rgba(148, 163, 184, 0.1);
+}
+
+/* Delete button */
+.student-card button {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 108px;
+  min-height: 40px;
+  margin-top: 2px;
+  padding: 9px 16px 9px 38px;
+  border: 1px solid var(--danger-border);
+  border-radius: var(--radius-sm);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23fda4af' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h18'/%3E%3Cpath d='M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6'/%3E%3Cpath d='M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2'/%3E%3C/svg%3E")
+      14px center / 15px 15px no-repeat,
+    var(--danger-bg);
+  color: var(--danger-text);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    transform 200ms var(--ease-spring),
+    box-shadow 200ms ease;
+}
+
+.student-card button:hover {
+  transform: translateY(-2px);
+  border-color: rgba(251, 113, 133, 0.65);
+  background-color: rgba(225, 29, 72, 0.85);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h18'/%3E%3Cpath d='M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6'/%3E%3Cpath d='M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2'/%3E%3C/svg%3E");
+  color: #ffffff;
+  box-shadow: 0 10px 22px -6px rgba(244, 63, 94, 0.55);
+}
+
+.student-card button:active {
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Keyframes
+   ========================================================================== */
+
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes gradient-flow {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes aurora-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(-6vw, 6vh, 0) scale(1.12);
+  }
+}
+
+/* ==========================================================================
+   Responsive Design
+   ========================================================================== */
+
+@media (max-width: 860px) {
+  .student-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .student-form input[name="name"],
+  .student-form input[name="age"],
+  .student-form input[name="email"],
+  .student-form input[name="password"],
+  .student-form input[name="course"],
+  .student-form input[name="phone"],
+  .student-form input[name="city"] {
+    grid-column: span 1;
+  }
+
+  .student-form input[name="city"] {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .form-box {
+    padding: 36px 24px 30px;
+    border-radius: 22px;
+  }
+
+  .dashboard-container {
+    width: min(100% - 24px, 1140px);
+    padding: 20px 0 48px;
+  }
+
+  .top-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding: 20px;
+    border-radius: 20px;
+  }
+
+  .top-bar button {
+    width: 100%;
+    padding-left: 44px;
+    background-position: calc(50% - 40px) center;
+  }
+
+  .top-bar button:hover {
+    background-position: calc(50% - 40px) center;
+  }
+
+  .student-form {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 20px;
+    border-radius: 20px;
+  }
+
+  .student-form input[name="name"],
+  .student-form input[name="age"],
+  .student-form input[name="email"],
+  .student-form input[name="password"],
+  .student-form input[name="course"],
+  .student-form input[name="phone"],
+  .student-form input[name="city"] {
+    grid-column: 1 / -1;
+  }
+
+  .student-form button {
+    justify-self: stretch;
+    width: 100%;
+    padding-left: 44px;
+    background-position: calc(50% - 62px) center, 0% 0%;
+  }
+
+  .student-form button:hover {
+    background-position: calc(50% - 62px) center, 100% 0%;
+  }
+
+  .student-list {
+    padding: 20px;
+    border-radius: 20px;
+  }
+
+  .student-card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding: 18px 18px 18px 22px;
+  }
+
+  .student-card > div {
+    grid-template-columns: 1fr;
+  }
+
+  .student-card button {
+    width: 100%;
+    padding-left: 42px;
+    background-position: calc(50% - 38px) center;
+  }
+
+  .student-card button:hover {
+    background-position: calc(50% - 38px) center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
